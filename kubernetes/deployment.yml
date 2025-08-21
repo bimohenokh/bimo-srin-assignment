@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+
+kind: Deployment
+metadata:
+  name: go-httpbin-deploy
+
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      name: go-httpbin-pod
+      app: srin-assignment
+      
+  template:
+    metadata:
+      name: go-httpbin-pod
+      labels:
+        name: go-httpbin-pod
+        app: srin-assignment
+
+    spec:
+      containers:
+      - name: go-httpbin
+        image: ghcr.io/mccutchen/go-httpbin
+        resources:
+          requests:
+              memory: "64Mi"
+              cpu: "250m"
+          limits: 
+            memory: "128Mi"
+            cpu: "500m"
+        ports:
+        - containerPort: 8080
